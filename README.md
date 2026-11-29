@@ -15,12 +15,15 @@ It is a deterministic rules engine built from payers' own published prior author
 | Tool | Access | What it does |
 |---|---|---|
 | `get_coverage_scope` | Free | Which payers, plans and rule tables PA LogiQ covers today, with counts. Start here. |
+| `get_policy_changes` | Free | What changed in our payer rule lists since a date, and any cited payer document the watcher saw change. Poll it instead of re-checking orders. |
 | `get_policy_sources` | Free | The payer documents behind the rules for one payer: list name, effective date, rule count and fingerprint. |
 | `check_prior_auth_requirement` | Partner key | Per code: auth needed, no auth needed or check plan, with the reviewing entity and the cited source. |
 | `check_injection_authorization` | Partner key | The same answer for spine and pain injections, by site of service. |
 | `check_drug_prior_auth` | Partner key | Infusion and injectable drugs on the medical benefit: the same answer per drug code, plus whether the payer also reviews the site of care or wants notification only. |
+| `check_prior_auth_batch` | Partner key | A whole worklist: up to 50 orders in one call, each answered like check_prior_auth_requirement. |
+| `check_documentation_requirements` | Partner key | What the chart must show for a spine injection under the reviewer's criteria, met or missing. Opening as clinical review finishes. |
 
-All tools are read-only. Partner keys: https://www.palogiq.com/developers/#access
+Every answer carries a trust block (confidence and why) and a rules snapshot id. All tools are read-only. Partner keys: https://www.palogiq.com/developers/#access. Free test keys (25 answers, no card) open soon at https://www.palogiq.com/developers/#test-key. Status and coverage map: https://www.palogiq.com/status
 
 ## Connect
 
