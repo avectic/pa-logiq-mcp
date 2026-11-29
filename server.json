@@ -4,7 +4,7 @@
   "title": "PA LogiQ",
   "description": "Prior authorization rules for specialty care: payer, plan, codes in; cited auth answer out.",
   "websiteUrl": "https://www.palogiq.com/developers/",
-  "version": "0.2.2",
+  "version": "0.4.0",
   "remotes": [
     {
       "type": "streamable-http",

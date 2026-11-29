@@ -18,6 +18,7 @@ It is a deterministic rules engine built from payers' own published prior author
 | `get_policy_sources` | Free | The payer documents behind the rules for one payer: list name, effective date, rule count and fingerprint. |
 | `check_prior_auth_requirement` | Partner key | Per code: auth needed, no auth needed or check plan, with the reviewing entity and the cited source. |
 | `check_injection_authorization` | Partner key | The same answer for spine and pain injections, by site of service. |
+| `check_drug_prior_auth` | Partner key | Infusion and injectable drugs on the medical benefit: the same answer per drug code, plus whether the payer also reviews the site of care or wants notification only. |
 
 All tools are read-only. Partner keys: https://www.palogiq.com/developers/#access
 
