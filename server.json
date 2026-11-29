@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.avectic/pa-logiq",
+  "title": "PA LogiQ",
+  "description": "Prior authorization rules for specialty care: payer, plan, codes in; cited auth answer out.",
+  "websiteUrl": "https://www.palogiq.com/developers/",
+  "version": "0.2.2",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.palogiq.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://www.palogiq.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://www.palogiq.com/icon-256.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/avectic/pa-logiq-mcp",
+    "source": "github"
+  }
+}
