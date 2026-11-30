@@ -25,6 +25,23 @@ It is a deterministic rules engine built from payers' own published prior author
 
 Every answer carries a trust block (confidence and why) and a rules snapshot id. All tools are read-only. Partner keys: https://www.palogiq.com/developers/#access. Free test keys (25 answers, no card) open soon at https://www.palogiq.com/developers/#test-key. Status and coverage map: https://www.palogiq.com/status
 
+## Use it in Cursor
+
+This repo carries a `.mcp.json`, so Cursor can add PA LogiQ as a plugin. Or add it yourself in `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "pa-logiq": {
+      "url": "https://www.palogiq.com/mcp",
+      "headers": { "Authorization": "Bearer <your PA LogiQ key>" }
+    }
+  }
+}
+```
+
+The three discovery tools work without a key. For the answer tools, get a free test key (25 answers, no card) at https://www.palogiq.com/developers/#test-key.
+
 ## Connect
 
 ```json
