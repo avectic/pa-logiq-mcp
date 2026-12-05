@@ -14,6 +14,7 @@ It is a deterministic rules engine built from payers' own published prior author
 
 | Tool | Access | What it does |
 |---|---|---|
+| `find_plan` | Free | Turns the payer and plan as printed on an insurance card into the exact plan name the answer tools use, or lists the closest plans. |
 | `get_coverage_scope` | Free | Which payers, plans and rule tables PA LogiQ covers today, with counts. Start here. |
 | `get_policy_changes` | Free | What changed in our payer rule lists since a date, and any cited payer document the watcher saw change. Poll it instead of re-checking orders. |
 | `get_policy_sources` | Free | The payer documents behind the rules for one payer: list name, effective date, rule count and fingerprint. |
@@ -21,9 +22,9 @@ It is a deterministic rules engine built from payers' own published prior author
 | `check_injection_authorization` | Partner key | The same answer for spine and pain injections, by site of service. |
 | `check_drug_prior_auth` | Partner key | Infusion and injectable drugs on the medical benefit: the same answer per drug code, plus whether the payer also reviews the site of care or wants notification only. |
 | `check_prior_auth_batch` | Partner key | A whole worklist: up to 50 orders in one call, each answered like check_prior_auth_requirement. |
-| `check_documentation_requirements` | Partner key | What the chart must show for a spine injection under the reviewer's criteria, met or missing. Opening as clinical review finishes. |
+| `check_documentation_requirements` | Partner key | What the chart must show under a payer or reviewer policy: each requirement cited and marked met, not met, missing or waiting on a fact. Only source-verified requirements with Avectic's internal approval are served; that approval is not clinical review. |
 
-Every answer carries a trust block (confidence and why) and a rules snapshot id. All tools are read-only. Partner keys: https://www.palogiq.com/developers/#access. Free test keys (25 answers, no card) open soon at https://www.palogiq.com/developers/#test-key. Status and coverage map: https://www.palogiq.com/status
+Every answer carries a trust block (confidence and why) and a rules snapshot id. All tools are read-only. Free test key (25 answers, no card): https://www.palogiq.com/developers/#test-key. Pricing: https://www.palogiq.com/pricing/. An answer is charged only when it settles at least one code; every check plan answer is free. Status and coverage map: https://www.palogiq.com/status
 
 ## Use it in Cursor
 
@@ -40,7 +41,7 @@ This repo carries a `.mcp.json`, so Cursor can add PA LogiQ as a plugin. Or add 
 }
 ```
 
-The three discovery tools work without a key. For the answer tools, get a free test key (25 answers, no card) at https://www.palogiq.com/developers/#test-key.
+The four discovery tools work without a key. For the answer tools, get a free test key (25 answers, no card) at https://www.palogiq.com/developers/#test-key.
 
 ## Connect
 
@@ -54,7 +55,7 @@ The three discovery tools work without a key. For the answer tools, get a free t
 
 ## No patient data
 
-PA LogiQ accepts only administrative fields (payer, plan, codes, site, date). Any undeclared field, such as a name or date of birth, is refused and never stored or logged. Answers are not a coverage decision; the payer decides.
+PA LogiQ accepts only administrative fields (payer, plan, codes, site, date). Any undeclared field, such as a name or date of birth, is refused. The usage log keeps the tool, the outcome, the client name and the payer when it is one we publish; never codes, plan names, dates or IP addresses. Answers are not a coverage decision; the payer decides.
 
 ## About this repository
 
