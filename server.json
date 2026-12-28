@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.avectic/pa-logiq",
   "title": "PA LogiQ",
-  "description": "Prior authorization rules for specialty care: payer, plan, codes in; cited auth answer out.",
+  "description": "Prior authorization answers for every specialty: payer, plan and codes in, cited answer out.",
   "websiteUrl": "https://www.palogiq.com/developers/",
-  "version": "0.6.0",
+  "version": "0.9.0",
   "remotes": [
     {
       "type": "streamable-http",
